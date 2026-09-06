@@ -1,9 +1,9 @@
-# 创建 Windows 开机自启快捷方式（秦肖桌面宠物）
-# 把 XIAO 文件夹挪过位置也能重新跑：路径自动取当前脚本所在目录。
+# Create a Windows startup shortcut for the XIAO desktop pet.
+# Safe to re-run after moving the folder: paths are resolved from the script's own directory.
 $startup = [Environment]::GetFolderPath('Startup')
 $link    = Join-Path $startup 'QinXiao_Pet.lnk'
 
-# 自动定位 pythonw（优先找 python 同目录的 pythonw，找不到再退回到 pythonw 命令）
+# Locate pythonw automatically (prefer pythonw.exe next to python, fall back to the pythonw command)
 $pythonw = 'pythonw'
 $py = Get-Command pythonw -ErrorAction SilentlyContinue
 if ($py) {

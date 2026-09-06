@@ -1,55 +1,55 @@
-# 数字分身桌面宠物 XIAO
+# XIAO — Desktop Pet (Digital Avatar)
 
-> 一个用 PyQt5 写的透明悬浮桌面宠物：AI 卡通形象、4 种表情、可拖拽、会漂浮、会弹跳。
+> A transparent always-on-top desktop pet built with PyQt5: an AI cartoon avatar with 4 expressions. Draggable, floaty, bouncy.
 
-## 一句话说清
+## In one sentence
 
-把「AI 数字分身」养在桌面上：透明无边框、始终置顶，鼠标能拖、单击会跳、待机会轻轻漂浮，右键能切换 4 种表情。
+Keep an "AI digital avatar" on your desktop: transparent and frameless, always on top, draggable with the mouse, bounces on click, gently floats while idle, and right-click switches between 4 expressions.
 
-## 功能
+## Features
 
-- **透明悬浮窗**：无边框、始终置顶、不占任务栏
-- **鼠标交互**：按住可拖到任意位置，单击弹跳一下
-- **待机漂浮**：上下轻微浮动，像有呼吸
-- **4 种表情**：微笑 / 开心 / 惊讶 / 犯困，右键随时切换
-- **开机自启**：`autostart-on.ps1` 一键创建开机自启（`取消开机自启.bat` 一键移除）
+- **Transparent floating window**: frameless, always on top, hidden from the taskbar
+- **Mouse interaction**: drag it anywhere; single click makes it bounce
+- **Idle floating**: drifts up and down softly, like it's breathing
+- **4 expressions**: smile / happy / surprised / sleepy, switchable any time via right-click
+- **Auto-start**: `autostart-on.ps1` creates a Windows startup shortcut in one step (`stop-autostart.bat` removes it)
 
-## 技术栈
+## Tech stack
 
-- Python + PyQt5（`Qt.FramelessWindowHint` + `WA_TranslucentBackground` 实现透明置顶窗）
+- Python + PyQt5 (`Qt.FramelessWindowHint` + `WA_TranslucentBackground` for the transparent always-on-top window)
 
-## 目录结构
+## Structure
 
 ```
-├── pet.py              # 主程序（漂浮/弹跳/拖拽/右键菜单逻辑）
-├── 形象-微笑.png        # 4 种表情图（透明 PNG）
-├── 形象-开心.png
-├── 形象-惊讶.png
-├── 形象-犯困.png
-├── 启动宠物.bat         # 双击启动
-├── autostart-on.ps1    # 创建开机自启
-└── 取消开机自启.bat     # 移除开机自启
+├── pet.py              # main program (float / bounce / drag / right-click menu logic)
+├── smile.png           # the 4 expression images (transparent PNGs)
+├── happy.png
+├── surprised.png
+├── sleepy.png
+├── start-pet.bat       # double-click to launch
+├── autostart-on.ps1    # create the auto-start shortcut
+└── stop-autostart.bat  # remove the auto-start shortcut
 ```
 
-## 怎么跑
+## How to run
 
 ```bash
-# 装依赖（需 Python 3）
+# install the dependency (requires Python 3)
 pip install pyqt5
 
-# 运行
+# run
 python pet.py
-# 或直接双击「启动宠物.bat」
+# or double-click start-pet.bat
 ```
 
-## 设计细节
+## Design details
 
-- **切换表情时脚底位置不变**：切换前记住「底边中点」，换图后重算位置，避免宠物跳来跳去
-- **透明区域不拦截鼠标**：用 `pixmap.mask()` 做像素级遮罩，点空白处不会误拖
-- **可扩展**：想加新表情，放一张透明 PNG 进文件夹，再在 `pet.py` 的 `EXPRESSIONS` 列表加一行即可
+- **Feet stay put when switching expressions**: remember the "bottom-edge midpoint" before the switch, recalculate the position after the new image loads, so the pet doesn't jump around
+- **Transparent areas don't grab the mouse**: `pixmap.mask()` provides pixel-level masking, so clicking empty space never drags it by accident
+- **Extensible**: to add a new expression, drop a transparent PNG into the folder and add one line to the `EXPRESSIONS` list in `pet.py`
 
-## 可改进方向
+## Possible improvements
 
-- 更多表情与动作（语音交互、天气/日程提醒）
-- 接入大模型做「会聊天的分身」（配合 TTS/ASR）
-- 跨平台（当前基于 Windows）
+- More expressions and actions (voice interaction, weather/schedule reminders)
+- Hook up an LLM to make it a "chatting avatar" (with TTS/ASR)
+- Cross-platform (currently Windows-only)
